@@ -182,7 +182,7 @@ async function handleImageUpload(input, hiddenInputId, previewId, placeholderId)
    ============================================================ */
 async function sendTelegramNotification(message) {
   try {
-    const response = await fetch('https://luxpngopadzyiiarrrps.supabase.co/functions/v1/send-telegram', {
+    const response = await fetch('https://luxngopadzyiiarrps.supabase.co/functions/v1/rapid-service', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message })
