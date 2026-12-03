@@ -1,0 +1,119 @@
+/* ============================================================
+   LUXE KH - MAIN STYLES
+   ============================================================ */
+
+body {
+  font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+/* បន្ថែម Comment នេះ ដើម្បីបិទ Error របស់ VS Code ព្រោះវាមិនស្គាល់ Pseudo-element នេះ */
+/* csslint ignore:start */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+/* csslint ignore:end */
+
+/* Hero Slideshow */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  transition: opacity 0.85s ease-in-out, transform 1.2s ease-out, visibility 0.85s;
+}
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 10;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glassmorphism */
+.glass-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Line clamp */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* ធ្វើឱ្យ Scrollbar មើលទៅស្អាតនៅក្នុង Modal */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+/* ធ្វើឱ្យ Scrollbar មើលទៅស្អាតនៅក្នុង Modal */
+#productFormModal::-webkit-scrollbar {
+  width: 6px;
+}
+#productFormModal::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+/* Upload Image Box */
+.upload-box {
+  border: 2px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #F8FAFC;
+}
+.upload-box:hover {
+  border-color: #D97706;
+  background-color: #FFFBEB;
+}
+.upload-preview {
+  max-height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin: 0 auto 10px;
+}
+/* បង្ខំឱ្យ Modal អាច Scroll បាន */
+#productFormModal {
+  overflow-y: auto !important;
+}
+
+/* ធ្វើឱ្យ Scrollbar មើលទៅស្អាត */
+#productFormModal::-webkit-scrollbar {
+  width: 6px;
+}
+#productFormModal::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
