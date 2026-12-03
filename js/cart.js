@@ -162,7 +162,7 @@ async function submitOrder(e) {
     await api.createOrder(orderPayload);
     
     // ✅ បន្ថែមកូដនេះដើម្បីផ្ញើទៅ Telegram
-    const telegramMsg = `
+     const telegramMsg = `
 🛒 <b>ការបញ្ជាទិញថ្មី!</b>
 
 📋 <b>លេខកូដ:</b> ${orderPayload.order_code}
@@ -170,15 +170,9 @@ async function submitOrder(e) {
 📞 <b>ទូរស័ព្ទ:</b> ${orderPayload.customer_phone}
 📍 <b>អាសយដ្ឋាន:</b> ${orderPayload.customer_address}
 
-📦 <b>ទំនិញ:</b>
-${orderPayload.items.map(i => `• ${i.name} (x${i.qty}) - $${(i.price * i.qty).toFixed(2)}`).join('\n')}
-
 💰 <b>សរុប:</b> $${orderPayload.total.toFixed(2)}
 💳 <b>ទូទាត់:</b> ${orderPayload.payment_method}
-
-⏰ ${new Date().toLocaleString('en-GB')}
 `;
-    // 👇 ហៅ Function នេះ
     await sendTelegramNotification(telegramMsg);
     
     cartState.cart = [];
@@ -192,7 +186,6 @@ ${orderPayload.items.map(i => `• ${i.name} (x${i.qty}) - $${(i.price * i.qty).
     showToast('មានបញ្ហា៖ ' + err.message, 'error');
   }
 }
-
 /* ---------- Order History ---------- */
 async function openOrderHistoryModal() {
   const orders = await api.getOrders();
